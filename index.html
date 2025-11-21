@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Newz and Views - Latest Updates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #5b4d9e 100%);
+            color: white;
+            padding: 2.5rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1));
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Hidden Admin Button */
+        .admin-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            touch-action: manipulation;
+        }
+
+        .admin-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0.5rem;
+            border: none;
+            border-radius: 10px 0 0 10px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: -4px 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .admin-icon:hover {
+            padding-right: 1rem;
+            box-shadow: -6px 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .admin-icon:active {
+            transform: scale(0.95);
+        }
+
+        .admin-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-popup.active {
+            display: flex;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        .popup-content h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .popup-content input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .popup-content input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            flex: 1;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #555;
+        }
+
+        .admin-controls {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            display: none;
+            gap: 0.5rem;
+            z-index: 999;
+        }
+
+        .admin-controls.active {
+            display: flex;
+        }
+
+        .control-btn {
+            background: white;
+            color: #667eea;
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .control-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #667eea;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #764ba2;
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            padding: 0 20px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .admin-form h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .emoji-select {
+            font-size: 2rem;
+            height: 60px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #f3f0ff 0%, #e9e4ff 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid #d0c9f0;
+        }
+
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .instructions ul {
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        /* Articles Grid */
+        .articles-section {
+            display: block;
+        }
+
+        .articles-section.hidden {
+            display: none;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+        }
+
+        .article-image span {
+            position: relative;
+            z-index: 2;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .article-content {
+            padding: 1.8rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .category {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .date {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .article-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .article-card:hover .article-title {
+            color: #667eea;
+        }
+
+        .article-excerpt {
+            color: #666;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .read-more:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+
+        .article-actions {
+            display: none;
+            gap: 0.5rem;
+        }
+
+        .article-actions.active {
+            display: flex;
+        }
+
+        .icon-btn {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-edit {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .btn-edit:hover {
+            background: #1976d2;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .btn-delete:hover {
+            background: #c62828;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            /* Mobile Admin Button */
+            .admin-icon {
+                font-size: 1.2rem;
+                padding: 0.8rem 0.4rem;
+            }
+
+            /* Mobile Admin Controls */
+            .admin-controls {
+                right: 10px;
+                top: 10px;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+
+            .control-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            /* Mobile Popup */
+            .popup-content {
+                padding: 2rem 1.5rem;
+                width: 95%;
+                max-width: 350px;
+            }
+
+            .popup-content h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .popup-content input {
+                padding: 0.8rem;
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .popup-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            /* Mobile Admin Form */
+            .admin-form {
+                padding: 1.5rem;
+            }
+
+            .admin-form h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 0.75rem;
+                font-size: 0.95rem;
+            }
+
+            .btn-submit {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            /* Mobile Instructions */
+            .instructions {
+                padding: 1rem;
+            }
+
+            .instructions h3 {
+                font-size: 1.1rem;
+            }
+
+            .instructions ul {
+                font-size: 0.9rem;
+                padding-left: 1.2rem;
+            }
+
+            /* Mobile Article Cards */
+            .article-image {
+                height: 180px;
+                font-size: 4rem;
+            }
+
+            .article-content {
+                padding: 1.3rem;
+            }
+
+            .article-title {
+                font-size: 1.3rem;
+                line-height: 1.4;
+            }
+
+            .article-excerpt {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .category {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.8rem;
+            }
+
+            .date {
+                font-size: 0.8rem;
+            }
+
+            /* Mobile Footer */
+            footer {
+                padding: 2rem 0;
+            }
+
+            footer p {
+                font-size: 1rem;
+            }
+
+            /* Fix text overflow */
+            .article-title,
+            .article-excerpt {
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            /* Better spacing */
+            main {
+                padding: 2rem 0;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .tagline {
+                font-size: 0.9rem;
+            }
+
+            nav ul {
+                gap: 0.7rem;
+                padding: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .admin-icon {
+                font-size: 1rem;
+                padding: 0.7rem 0.3rem;
+            }
+
+            .article-image {
+                height: 160px;
+                font-size: 3.5rem;
+            }
+
+            .popup-content {
+                padding: 1.5rem 1rem;
+            }
+
+            .admin-form {
+                padding: 1rem;
+            }
+
+            .emoji-select {
+                font-size: 1.5rem;
+                height: 50px;
+            }
+        }
+
+        /* Landscape mobile fix */
+        @media (max-width: 768px) and (orientation: landscape) {
+            header {
+                padding: 1.5rem 0;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .admin-controls {
+                flex-direction: row;
+                gap: 0.3rem;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            /* Larger touch targets for mobile */
+            .btn,
+            .control-btn,
+            .icon-btn {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            .admin-icon {
+                min-width: 50px;
+            }
+
+            /* Remove hover effects on touch devices */
+            .article-card:hover {
+                transform: none;
+            }
+
+            .article-card:active {
+                transform: scale(0.98);
+            }
+
+            nav a:hover::after {
+                width: 0;
+            }
+        }
+
+        .no-articles {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+        }
+
+        .no-articles p {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>📰 Perfect Newz and Views</h1>
+                <p class="tagline">Your trusted source for daily updates</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hidden Admin Toggle Button -->
+    <div class="admin-toggle">
+        <button class="admin-icon" onclick="showLoginPopup()">🔒 ADMIN</button>
+    </div>
+
+    <!-- Admin Controls (shown when logged in) -->
+    <div id="adminControls" class="admin-controls">
+        <button class="control-btn" onclick="toggleView()">📋 Panel</button>
+        <button class="control-btn" onclick="logout()">🚪 Logout</button>
+    </div>
+
+    <!-- Admin Login Popup -->
+    <div id="loginPopup" class="admin-popup">
+        <div class="popup-content">
+            <h2>🔐 Admin Login</h2>
+            <input type="password" id="passwordInput" placeholder="Enter passcode..." onkeypress="handleEnter(event)">
+            <div class="popup-buttons">
+                <button class="btn btn-secondary" onclick="closeLoginPopup()">Cancel</button>
+                <button class="btn btn-primary" onclick="attemptLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#politics">Politics</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#business">Business</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="admin-panel">
+                <div class="admin-form">
+                    <h2>
+                        <span style="background: #e3f2fd; padding: 0.8rem; border-radius: 10px;">➕</span>
+                        Add New Article
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emoji Icon</label>
+                            <select id="emoji" class="emoji-select">
+                                <option value="📰">📰 News</option>
+                                <option value="📱">📱 Technology</option>
+                                <option value="⚽">⚽ Sports</option>
+                                <option value="💼">💼 Business</option>
+                                <option value="🌍">🌍 World</option>
+                                <option value="🎬">🎬 Entertainment</option>
+                                <option value="🏥">🏥 Health</option>
+                                <option value="🎓">🎓 Education</option>
+                                <option value="🏏">🏏 Cricket</option>
+                                <option value="💡">💡 Innovation</option>
+                                <option value="🎮">🎮 Gaming</option>
+                                <option value="🚀">🚀 Science</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="category">
+                                <option>Technology</option>
+                                <option>Sports</option>
+                                <option>Politics</option>
+                                <option>Business</option>
+                                <option>Entertainment</option>
+                                <option>Health</option>
+                                <option>Education</option>
+                                <option>World News</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Article Title</label>
+                        <input type="text" id="title" placeholder="Enter article title...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Article Excerpt</label>
+                        <textarea id="excerpt" rows="4" placeholder="Enter article summary..."></textarea>
+                    </div>
+
+                    <button class="btn-submit" onclick="addArticle()">➕ Add Article</button>
+                </div>
+
+                <div class="instructions">
+                    <h3>📝 Admin Instructions</h3>
+                    <ul>
+                        <li>Select an emoji icon and category for your article</li>
+                        <li>Write a catchy headline in the title field</li>
+                        <li>Add a brief summary (2-3 sentences) in the excerpt</li>
+                        <li>Click "Add Article" to publish immediately</li>
+                        <li>Your article will appear at the top of the page</li>
+                        <li>Click edit (✏️) to modify or delete (🗑️) to remove</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Articles Section -->
+            <div id="articlesSection" class="articles-section">
+                <h2 class="page-title">Latest Articles</h2>
+                <div id="articlesGrid" class="articles-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>&copy; 2025 Perfect Newz and Views. All rights reserved.</strong></p>
+            <p>Stay informed, stay updated ✨</p>
+        </div>
+    </footer>
+
+    <script>
+        const ADMIN_PASSWORD = 'admin123'; // Change this password
+        let isAdmin = false;
+        let articles = [];
+        let editingId = null;
+
+        // Load articles from localStorage
+        function loadArticles() {
+            const saved = localStorage.getItem('articles');
+            if (saved) {
+                articles = JSON.parse(saved);
+            } else {
+                // Default articles
+                articles = [
+                    {
+                        id: 1,
+                        emoji: '📱',
+                        category: 'Technology',
+                        date: getCurrentDate(),
+                        title: 'New AI Technology Revolutionizes Daily Life',
+                        excerpt: 'Discover how the latest artificial intelligence breakthroughs are transforming the way we live, work, and communicate in today\'s fast-paced world.'
+                    },
+                    {
+                        id: 2,
+                        emoji: '⚽',
+                        category: 'Sports',
+                        date: getCurrentDate(),
+                        title: 'Championship Finals: Epic Match Results',
+                        excerpt: 'An intense showdown at the championship finals leaves fans on the edge of their seats. Get all the highlights and expert analysis here.'
+                    }
+                ];
+                saveArticles();
+            }
+            displayArticles();
+        }
+
+        function saveArticles() {
+            localStorage.setItem('articles', JSON.stringify(articles));
+        }
+
+        function getCurrentDate() {
+            return new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function displayArticles() {
+            const grid = document.getElementById('articlesGrid');
+            if (articles.length === 0) {
+                grid.innerHTML = '<div class="no-articles"><p>No articles yet. Login as admin to add articles!</p></div>';
+                return;
+            }
+
+            grid.innerHTML = articles.map(article => `
+                <article class="article-card">
+                    <div class="article-image">
+                        <span>${article.emoji}</span>
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span class="category">${article.category}</span>
+                            <span class="date">${article.date}</span>
+                        </div>
+                        <h3 class="article-title">${article.title}</h3>
+                        <p class="article-excerpt">${article.excerpt}</p>
+                        <div class="article-footer">
+                            <a href="#" class="read-more">Read More →</a>
+                            <div class="article-actions ${isAdmin ? 'active' : ''}">
+                                <button class="icon-btn btn-edit" onclick="editArticle(${article.id})">✏️</button>
+                                <button class="icon-btn btn-delete" onclick="deleteArticle(${article.id})">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function showLoginPopup() {
+            document.getElementById('loginPopup').classList.add('active');
+            document.getElementById('passwordInput').focus();
+        }
+
+        function closeLoginPopup() {
+            document.getElementById('loginPopup').classList.remove('active');
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                attemptLogin();
+            }
+        }
+
+        function attemptLogin() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                closeLoginPopup();
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('articlesSection').classList.add('hidden');
+                document.getElementById('adminControls').classList.add('active');
+                displayArticles();
+                alert('✅ Login successful! Welcome Admin.');
+            } else if (password !== '') {
+                alert('❌ Incorrect passcode!');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        function toggleAdmin() {
+            showLoginPopup();
+        }
+
+        function toggleView() {
+            const panel = document.getElementById('adminPanel');
+            const section = document.getElementById('articlesSection');
+            
+            if (panel.classList.contains('active')) {
+                panel.classList.remove('active');
+                section.classList.remove('hidden');
+            } else {
+                panel.classList.add('active');
+                section.classList.add('hidden');
+            }
+        }
+
+        function updateAdminButtons() {
+            const buttonsDiv = document.querySelector('.admin-buttons');
+            if (isAdmin) {
+                buttonsDiv.innerHTML = `
+                    <button class="btn btn-primary" onclick="toggleView()">📋 Toggle View</button>
+                    <button class="btn btn-secondary" onclick="logout()">🚪 Logout</button>
+                `;
+            } else {
+                buttonsDiv.innerHTML = `
+                    <button class="btn btn-primary" onclick="toggleAdmin()">🔐 Admin Login</button>
+                `;
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                isAdmin = false;
+                document.getElementById('adminPanel').classList.remove('active');
+                document.getElementById('articlesSection').classList.remove('hidden');
+                document.getElementById('adminControls').classList.remove('active');
+                displayArticles();
+                alert('👋 Logged out successfully!');
+            }
+        }
+
+        function addArticle() {
+            const emoji = document.getElementById('emoji').value;
+            const category = document.getElementById('category').value;
+            const title = document.getElementById('title').value;
+            const excerpt = document.getElementById('excerpt').value;
+
+            if (!title || !excerpt) {
+                alert('Please fill in both title and excerpt!');
+                return;
+            }
+
+            const article = {
+                id: editingId || Date.now(),
+                emoji,
+                category,
+                title,
+                excerpt,
+                date: getCurrentDate()
+            };
+
+            if (editingId) {
+                const index = articles.findIndex(a => a.id === editingId);
+                articles[index] = article;
+                editingId = null;
+            } else {
+                articles.unshift(article);
+            }
+
+            saveArticles();
+            displayArticles();
+            clearForm();
+            alert('Article added successfully!');
+        }
+
+        function editArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (article) {
+                document.getElementById('emoji').value = article.emoji;
+                document.getElementById('category').value = article.category;
+                document.getElementById('title').value = article.title;
+                document.getElementById('excerpt').value = article.excerpt;
+                editingId = id;
+                
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('articlesSection').classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function deleteArticle(id) {
+            if (confirm('Are you sure you want to delete this article?')) {
+                articles = articles.filter(a => a.id !== id);
+                saveArticles();
+                displayArticles();
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('emoji').value = '📰';
+            document.getElementById('category').value = 'Technology';
+            document.getElementById('title').value = '';
+            document.getElementById('excerpt').value = '';
+            editingId = null;
+        }
+
+        // Initialize
+        loadArticles();
+    </script>
+</body>
+</html>
